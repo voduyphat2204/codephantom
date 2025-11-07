@@ -1,0 +1,71 @@
+<!doctype html><html lang=vi><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vỏ Case Máy Tính Cooler Master SNEAKER X ( Mini itx, 850w, AIO 360) | My New Hugo Site</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel=stylesheet><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css><link rel=stylesheet href=https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.css><link rel=stylesheet href=/css/style.css></head><body><nav class=navbar><div class=navbar-container><a href=/ class=navbar-logo>CODEPHANTOM</a><div class=navbar-links><a href=/linh-kien-ben-trong/>LINH KIỆN BÊN TRONG</a>
+<a href=/thiet-bi-ngoai-vi/>THIẾT BỊ NGOẠI VI</a></div><div class=navbar-auth id=auth-links><a href=/login/>LOG IN</a>
+<a href=/signup/ class=btn-signup>SIGN UP</a></div></div></nav><main><div class=product-detail-page><div class=product-detail-header><button onclick=history.back() class=btn-secondary>← Quay về</button><h1 class=product-title>Vỏ Case Máy Tính Cooler Master SNEAKER X ( Mini itx, 850w, AIO 360)</h1></div><div class=product-detail-body><div class=product-image><img src=/images/products/cooler-master-sneaker-x.jpg alt="Vỏ Case Máy Tính Cooler Master SNEAKER X ( Mini itx, 850w, AIO 360)"></div><div class=product-info><p class=product-description>Đeo đôi này ra đường hết nước chấm luôn</p><ul class=product-specs><li><strong>Loại case:</strong> 650 x 306 x 348mm</li><li><strong>Kích thước hỗ trợ:</strong> Mini-ITX</li><li><strong>Số khe mở rộng:</strong></li><li><strong>Hỗ trợ tản nhiệt:</strong> Cooler Master Flux 360 Special Edition ( đi kèm sẵn)</li><li><strong>Cổng kết nối mặt trước:</strong></li><li><strong>Đèn LED:</strong> Có</li><li><strong>Bảo hành:</strong> Nguồn 10 năm - tản nhiệt 5 năm - quạt 2 năm - phụ kiện 1 năm</li></ul><div class=product-price-highlight>29900000 đ</div><button class="snipcart-add-item btn-primary" data-item-id data-item-name="Vỏ Case Máy Tính Cooler Master SNEAKER X ( Mini itx, 850w, AIO 360)" data-item-price=29900000 data-item-url=https://example.org/linh-kien-ben-trong/vocase/cooler-master-sneaker-x/ data-item-image=/images/products/cooler-master-sneaker-x.jpg>
+🛒 Thêm vào Giỏ Hàng</button><div class=review-form><h3>Gửi đánh giá của bạn</h3><select id=rating><option value=5>★★★★★</option><option value=4>★★★★</option><option value=3>★★★</option><option value=2>★★</option><option value=1>★</option></select>
+<textarea id=comment placeholder="Viết bình luận..."></textarea>
+<input type=text id=username placeholder="Tên của bạn">
+<input type=email id=email placeholder="Email của bạn">
+<button onclick=submitReview()>Gửi đánh giá</button></div></div></div></div><script type=module>
+  import { db } from "/js/firebase-init.js";
+  import {
+    collection,
+    addDoc,
+    query,
+    where,
+    getDocs,
+    orderBy
+  } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+  async function submitReview() {
+    const rating = parseInt(document.getElementById("rating").value);
+    const comment = document.getElementById("comment").value;
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const productId = "";
+
+    if (!comment || !username || !email) {
+      alert("Vui lòng điền đầy đủ thông tin.");
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "reviews"), {
+        productId,
+        rating,
+        comment,
+        username,
+        email,
+        timestamp: new Date()
+      });
+      alert("Đánh giá đã được gửi!");
+      document.getElementById("comment").value = "";
+    } catch (e) {
+      console.error("Lỗi khi gửi đánh giá:", e);
+    }
+  }
+
+  async function loadReviews() {
+    const productId = "";
+    const q = query(
+      collection(db, "reviews"),
+      where("productId", "==", productId),
+      orderBy("timestamp", "desc")
+    );
+    const querySnapshot = await getDocs(q);
+    const container = document.createElement("div");
+    container.className = "review-list";
+    document.querySelector(".review-form").after(container);
+
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      const item = document.createElement("div");
+      item.innerHTML = `
+        <strong>${data.username}</strong> - ${"★".repeat(data.rating)}
+        <p>${data.comment}</p>
+      `;
+      container.appendChild(item);
+    });
+  }
+
+  loadReviews();
+</script></main><footer class=site-footer><p>Created by: CodePhantom-2025TNT1-HCMUS</p></footer><script type=module src=/js/firebase-init.js></script><script>window.SnipcartSettings={publicApiKey:"YTVjMjAzMzgtYzkwNC00N2ViLThhMmYtMDQzYTgyZWVmZjJjNjM4OTc4Njg2OTE4MDgzMDQy",loadStrategy:"on-user-interaction"},(()=>{(h=(i=window.SnipcartSettings).version)!=null||(i.version="3.0"),(c=(r=window.SnipcartSettings).timeoutDuration)!=null||(r.timeoutDuration=2750),(l=(s=window.SnipcartSettings).domain)!=null||(s.domain="cdn.snipcart.com"),(d=(o=window.SnipcartSettings).protocol)!=null||(o.protocol="https");var t,s,o,i,r,c,l,d,h,u=window.SnipcartSettings.version.includes("v3.0.0-ci")||window.SnipcartSettings.version!="3.0"&&window.SnipcartSettings.version.localeCompare("3.4.0",0[0],{numeric:!0,sensitivity:"base"})===-1,n=["focus","mouseover","touchmove","scroll","keydown"];window.LoadSnipcart=e,document.readyState==="loading"?document.addEventListener("DOMContentLoaded",a):a();function a(){window.SnipcartSettings.loadStrategy?window.SnipcartSettings.loadStrategy==="on-user-interaction"&&(n.forEach(t=>document.addEventListener(t,e)),setTimeout(e,window.SnipcartSettings.timeoutDuration)):e()}t=!1;function e(){if(t)return;t=!0;let a=document.getElementsByTagName("head")[0],s=document.querySelector("#snipcart"),i=document.querySelector(`src[src^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][src$="snipcart.js"]`),o=document.querySelector(`link[href^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][href$="snipcart.css"]`);s||(s=document.createElement("div"),s.id="snipcart",s.setAttribute("hidden","true"),document.body.appendChild(s)),m(s),i||(i=document.createElement("script"),i.src=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.js`,i.async=!0,a.appendChild(i)),o||(o=document.createElement("link"),o.rel="stylesheet",o.type="text/css",o.href=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.css`,a.prepend(o)),n.forEach(t=>document.removeEventListener(t,e))}function m(e){!u||(e.dataset.apiKey=window.SnipcartSettings.publicApiKey,window.SnipcartSettings.addProductBehavior&&(e.dataset.configAddProductBehavior=window.SnipcartSettings.addProductBehavior),window.SnipcartSettings.modalStyle&&(e.dataset.configModalStyle=window.SnipcartSettings.modalStyle),window.SnipcartSettings.currency&&(e.dataset.currency=window.SnipcartSettings.currency),window.SnipcartSettings.templatesUrl&&(e.dataset.templatesUrl=window.SnipcartSettings.templatesUrl))}})()</script><script async src=https://cdn.snipcart.com/themes/v3.3.0/default/snipcart.js></script><div hidden id=snipcart data-api-key=YTVjMjAzMzgtYzkwNC00N2ViLThhMmYtMDQzYTgyZWVmZjJjNjM4OTc4Njg2OTE4MDgzMDQy></div><link rel=stylesheet href=https://cdn.snipcart.com/themes/v3.3.0/default/snipcart.css><footer class=site-footer><div class=footer-container><div class=footer-contact><h4>Thông tin liên hệ</h4><p>Email: <a href=mailto:codephantom@gmail.com>codephantom@gmail.com</a></p><p>Hotline bảo hành: <a href=tel:19001264>1900 1264</a></p><p>Thời gian hỗ trợ: 8h00 - 21h00 (T2 - CN)</p></div><div class=footer-social><h4>Kết nối với chúng tôi</h4><ul><li><a href=https://www.facebook.com/duyphat.vo.2204/ target=_blank>🌐 Fanpage Facebook</a></li><li><a href=https://www.instagram.com/duyphat.vo.2204/ target=_blank>📸 Instagram</a></li><li><a href=https://zalo.me/123456789 target=_blank>💬 Zalo Official</a></li></ul></div></div><div class=footer-bottom><p>Created by CodePhantom-2021S1T1-HCMUS</p></div></footer></body></html>

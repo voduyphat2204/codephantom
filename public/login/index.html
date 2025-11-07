@@ -1,0 +1,49 @@
+<!doctype html><html lang=vi><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Đăng Nhập | My New Hugo Site</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel=stylesheet><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css><link rel=stylesheet href=https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.css><link rel=stylesheet href=/css/style.css></head><body><nav class=navbar><div class=navbar-container><a href=/ class=navbar-logo>CODEPHANTOM</a><div class=navbar-links><a href=/linh-kien-ben-trong/>LINH KIỆN BÊN TRONG</a>
+<a href=/thiet-bi-ngoai-vi/>THIẾT BỊ NGOẠI VI</a></div><div class=navbar-auth id=auth-links><a href=/login/>LOG IN</a>
+<a href=/signup/ class=btn-signup>SIGN UP</a></div></div></nav><main><div class=page-content><header class=page-header><h1>Đăng Nhập</h1><div class=back-button><button onclick=history.back() class=btn-secondary>
+← Quay về trang trước</button></div></header><div class=page-description><div class=form-container><h1>Đăng Nhập</h1><p>Rất vui được gặp lại bạn! Vui lòng nhập thông tin.</p><form class=login-form><div class=form-group><label for=email>Email</label>
+<input type=email id=email name=email placeholder=example@email.com required></div><div class=form-group><label for=password>Mật khẩu</label>
+<input type=password id=password name=password placeholder="Nhập mật khẩu của bạn" required></div><div id=error-message class=error-message></div><button type=submit class=btn-primary>Đăng Nhập</button><p class=form-footer>Chưa có tài khoản? <a href=/signup/>Đăng ký ngay!</a></p></form></div><script type=module>
+    import { auth } from "/js/firebase-init.js";
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+    const loginForm = document.querySelector(".login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const errorMessage = document.getElementById("error-message");
+    const submitButton = loginForm.querySelector("button[type='submit']");
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault(); 
+        
+        submitButton.disabled = true;
+        submitButton.textContent = "Đang xử lý...";
+        errorMessage.textContent = ""; 
+
+        const email = emailInput.value;
+        const password = passwordInput.value;
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            alert("Đăng nhập thành công! Chào mừng trở lại!");
+            window.location.href = "/"; 
+
+        } catch (error) {            
+            let customErrorMessage = "Lỗi không xác định. Vui lòng thử lại.";
+            switch (error.code) {
+                case "auth/invalid-credential":
+                case "auth/wrong-password":
+                case "auth/user-not-found":
+                    customErrorMessage = "Email hoặc Mật khẩu không chính xác. Vui lòng thử lại.";
+                    break;
+                case "auth/invalid-email":
+                    customErrorMessage = "Địa chỉ email không hợp lệ.";
+                    break;
+                case "auth/too-many-requests":
+                    customErrorMessage = "Bạn đã thử đăng nhập sai quá nhiều lần. Vui lòng thử lại sau.";
+                    break;
+            }
+            
+            errorMessage.textContent = customErrorMessage;
+            submitButton.disabled = false;
+            submitButton.textContent = "Đăng Nhập";
+        }
+    });
+</script></div><div class=product-list-container></div></div></main><footer class=site-footer><p>Created by: CodePhantom-2025TNT1-HCMUS</p></footer><script type=module src=/js/firebase-init.js></script><script>window.SnipcartSettings={publicApiKey:"YTVjMjAzMzgtYzkwNC00N2ViLThhMmYtMDQzYTgyZWVmZjJjNjM4OTc4Njg2OTE4MDgzMDQy",loadStrategy:"on-user-interaction"},(()=>{(h=(i=window.SnipcartSettings).version)!=null||(i.version="3.0"),(c=(r=window.SnipcartSettings).timeoutDuration)!=null||(r.timeoutDuration=2750),(l=(s=window.SnipcartSettings).domain)!=null||(s.domain="cdn.snipcart.com"),(d=(o=window.SnipcartSettings).protocol)!=null||(o.protocol="https");var t,s,o,i,r,c,l,d,h,u=window.SnipcartSettings.version.includes("v3.0.0-ci")||window.SnipcartSettings.version!="3.0"&&window.SnipcartSettings.version.localeCompare("3.4.0",0[0],{numeric:!0,sensitivity:"base"})===-1,n=["focus","mouseover","touchmove","scroll","keydown"];window.LoadSnipcart=e,document.readyState==="loading"?document.addEventListener("DOMContentLoaded",a):a();function a(){window.SnipcartSettings.loadStrategy?window.SnipcartSettings.loadStrategy==="on-user-interaction"&&(n.forEach(t=>document.addEventListener(t,e)),setTimeout(e,window.SnipcartSettings.timeoutDuration)):e()}t=!1;function e(){if(t)return;t=!0;let a=document.getElementsByTagName("head")[0],s=document.querySelector("#snipcart"),i=document.querySelector(`src[src^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][src$="snipcart.js"]`),o=document.querySelector(`link[href^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][href$="snipcart.css"]`);s||(s=document.createElement("div"),s.id="snipcart",s.setAttribute("hidden","true"),document.body.appendChild(s)),m(s),i||(i=document.createElement("script"),i.src=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.js`,i.async=!0,a.appendChild(i)),o||(o=document.createElement("link"),o.rel="stylesheet",o.type="text/css",o.href=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.css`,a.prepend(o)),n.forEach(t=>document.removeEventListener(t,e))}function m(e){!u||(e.dataset.apiKey=window.SnipcartSettings.publicApiKey,window.SnipcartSettings.addProductBehavior&&(e.dataset.configAddProductBehavior=window.SnipcartSettings.addProductBehavior),window.SnipcartSettings.modalStyle&&(e.dataset.configModalStyle=window.SnipcartSettings.modalStyle),window.SnipcartSettings.currency&&(e.dataset.currency=window.SnipcartSettings.currency),window.SnipcartSettings.templatesUrl&&(e.dataset.templatesUrl=window.SnipcartSettings.templatesUrl))}})()</script><script async src=https://cdn.snipcart.com/themes/v3.3.0/default/snipcart.js></script><div hidden id=snipcart data-api-key=YTVjMjAzMzgtYzkwNC00N2ViLThhMmYtMDQzYTgyZWVmZjJjNjM4OTc4Njg2OTE4MDgzMDQy></div><link rel=stylesheet href=https://cdn.snipcart.com/themes/v3.3.0/default/snipcart.css><footer class=site-footer><div class=footer-container><div class=footer-contact><h4>Thông tin liên hệ</h4><p>Email: <a href=mailto:codephantom@gmail.com>codephantom@gmail.com</a></p><p>Hotline bảo hành: <a href=tel:19001264>1900 1264</a></p><p>Thời gian hỗ trợ: 8h00 - 21h00 (T2 - CN)</p></div><div class=footer-social><h4>Kết nối với chúng tôi</h4><ul><li><a href=https://www.facebook.com/duyphat.vo.2204/ target=_blank>🌐 Fanpage Facebook</a></li><li><a href=https://www.instagram.com/duyphat.vo.2204/ target=_blank>📸 Instagram</a></li><li><a href=https://zalo.me/123456789 target=_blank>💬 Zalo Official</a></li></ul></div></div><div class=footer-bottom><p>Created by CodePhantom-2021S1T1-HCMUS</p></div></footer></body></html>
