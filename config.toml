@@ -1,0 +1,4 @@
+baseURL = "https://codephantom.netlify.app/"
+theme = "ananke" 
+languageCode = 'en-us'
+title = 'My New Hugo Site'
